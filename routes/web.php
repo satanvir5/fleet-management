@@ -32,6 +32,14 @@ Route::middleware(FleetLogin::class)->group(function () {
     Route::post('/servers/{id}/terminal', [$t, 'terminal']);
     Route::post('/servers/{id}/power', [$t, 'power']);
     Route::post('/servers/{id}/database', [$t, 'database']);
+    $c = \App\Http\Controllers\HostingController::class;
+    Route::get('/hosting', [$c, 'index']);
+    Route::post('/hosting', [$c, 'store']);
+    Route::get('/hosting/{id}', [$c, 'show']);
+    Route::delete('/hosting/{id}', [$c, 'destroy']);
+    Route::post('/hosting/{id}/database', [$c, 'database']);
+    Route::get('/hosting/{id}/file', [$c, 'edit']);
+    Route::post('/hosting/{id}/file', [$c, 'save']);
     Route::get('/users', [U::class, 'index']);
     Route::post('/users', [U::class, 'store']);
     Route::post('/users/{id}', [U::class, 'update']);

@@ -4,7 +4,7 @@
 @media(max-width:700px){body{padding-left:0}.side{position:static;width:auto;margin-top:0}}</style>
 <div class="top"><b>Fleet Control</b><form method="post" action="/logout">@csrf {{ auth()->user()->username }} <button>Log out</button></form></div>
 <div class="side"><a href="/">Dashboard</a>
-@if(auth()->user()->role === 'admin')<a href="/servers/new">Add server</a><a href="/users">Users and access</a><a href="/security">Security and approvals</a>@endif
+@if(auth()->user()->role === 'admin')<a href="/servers/new">Add server</a><a href="/hosting">Shared hosting</a><a href="/users">Users and access</a><a href="/security">Security and approvals</a>@endif
 <hr>@foreach(\App\Services\Access::servers() as $n)<a href="/servers/{{ $n->id }}">{{ $n->name }}</a>@if(auth()->user()->role === 'admin')<small>@foreach(['deploy','terminal','database'] as $k)<a href="/servers/{{ $n->id }}/{{ $k }}">{{ $k }}</a>@endforeach</small>@endif @endforeach</div>
 <style>main{padding:20px;max-width:1150px;margin:auto}input,select,button{font:inherit;padding:6px 10px;border:1px solid #8886;border-radius:6px}button{cursor:pointer}
 .box{border:1px solid #8885;border-radius:10px;padding:14px;margin:10px 0;overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
