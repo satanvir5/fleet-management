@@ -1,5 +1,7 @@
 import os, re, json, glob, socket, subprocess, base64, time, hashlib, shutil
 
+import utils.transport
+import utils.session
 def sh(*a):
     p = subprocess.run(a, capture_output=True, text=True, timeout=40)
     return p.returncode, (p.stdout + p.stderr).strip()

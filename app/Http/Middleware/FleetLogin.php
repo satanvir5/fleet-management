@@ -14,7 +14,7 @@ class FleetLogin
         if (!Auth::user()->is_active) { Auth::logout(); return redirect('/login'); }
         abort_unless(Access::admin() || $this->allowed($r), 403, 'You do not have access.');
         if (!$r->isMethod('get')) Log::info('audit', ['user' => Auth::user()->username, 'url' => $r->path(),
-            'input' => $r->except('_token', 'password', 'text', 'data', 'token')]);
+            'input' => $r->except('_token', 'password', 'text', 'data', 'token', 'passphrase')]);
         return $next($r);
     }
 

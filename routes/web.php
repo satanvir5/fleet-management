@@ -40,6 +40,9 @@ Route::middleware(FleetLogin::class)->group(function () {
     Route::post('/hosting/{id}/database', [$c, 'database']);
     Route::get('/hosting/{id}/file', [$c, 'edit']);
     Route::post('/hosting/{id}/file', [$c, 'save']);
+    Route::post('/hosting/{id}/power', [$c, 'power']);
+    Route::post('/hosting/{id}/ssh', [$c, 'ssh']);
+    Route::match(['get', 'post'], '/hosting/{id}/terminal', [$c, 'terminal']);
     Route::get('/users', [U::class, 'index']);
     Route::post('/users', [U::class, 'store']);
     Route::post('/users/{id}', [U::class, 'update']);
